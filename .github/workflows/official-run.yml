@@ -1,0 +1,47 @@
+# MC's official runs. Started by hand from the Actions tab ("Run workflow").
+# Every attempt, failed or not, is numbered, committed to the record and
+# visible in this repository's public Actions history.
+name: Official run
+
+on:
+  workflow_dispatch:
+    inputs:
+      room:
+        description: "Room"
+        required: true
+        type: choice
+        options: [signing, film-line]
+      input:
+        description: "Input file in this repository (for example inputs/0001-signing.md)"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: official-run          # one run at a time, so numbers never collide
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Official run
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.MC_OPENROUTER_KEY }}
+          ROOM: ${{ inputs.room }}
+          INPUT_FILE: ${{ inputs.input }}
+        run: python3 tools/run.py "$ROOM" "$INPUT_FILE"
+
+      - name: Verify the whole record
+        if: always()
+        run: python3 tools/verify.py
+
+      - name: Commit the run (signed by GitHub)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/commit_run.py "Official run (${{ inputs.room }}), Actions run ${{ github.run_number }}"
