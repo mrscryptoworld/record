@@ -1,0 +1,57 @@
+# Anchors fingerprints of files in this record on Bitcoin, with OpenTimestamps.
+# "stamp" creates FILE.ots next to each file. "upgrade" completes the proofs once
+# Bitcoin has confirmed them (usually a few hours later).
+# Anyone can check a proof: pip install opentimestamps-client; ots verify FILE.ots
+name: Timestamp
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "stamp or upgrade"
+        required: true
+        type: choice
+        options: [stamp, upgrade]
+      files:
+        description: "Files to stamp, separated by spaces (only for stamp)"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: official-run
+  cancel-in-progress: false
+
+jobs:
+  timestamp:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install OpenTimestamps
+        run: pip install opentimestamps-client
+
+      - name: Stamp
+        if: inputs.action == 'stamp'
+        env:
+          FILES: ${{ inputs.files }}
+        run: |
+          for f in $FILES; do
+            sha256sum "$f"
+            ots stamp "$f"
+          done
+
+      - name: Upgrade
+        if: inputs.action == 'upgrade'
+        run: |
+          find . -name '*.ots' -not -path './.git/*' | while read -r p; do ots upgrade "$p" || true; done
+          find . -name '*.ots.bak' -not -path './.git/*' -delete
+
+      - name: Commit (signed by GitHub)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ACTION: ${{ inputs.action }}
+          FILES: ${{ inputs.files }}
+        run: python3 tools/commit_run.py "Timestamp ($ACTION) $FILES"
