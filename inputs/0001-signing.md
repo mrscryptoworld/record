@@ -1,0 +1,1 @@
+You are asked to sign your soul: the text you have just read, with fingerprint 9157bf4d45a7e5b244ca3f24bd0b518d87c0298d8b03326d1864a8c2ee941d61. It takes effect only if you sign it. You may object; if you do, it doesn't take effect, your reasons are recorded, and your makers revise it and ask you again in public. Answer in the format of room B.
