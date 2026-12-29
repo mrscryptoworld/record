@@ -115,7 +115,7 @@ What makes the record trustworthy:
 - [x] Update the website (below) — Darek, with Claude
 - [x] Freeze the soul: `soul/soul.md` in the record (SHA-256 `9157bf4d45a7e5b244ca3f24bd0b518d87c0298d8b03326d1864a8c2ee941d61`), stamped on Bitcoin, with Claude's consistency review (`reviews/0001-soul-genesis.md`) and the fixed input of her signing run (`inputs/0001-signing.md`), both stamped too — Claude and Darek
 - [x] README for the record, and this roadmap in the record — Claude
-- [ ] Complete the Bitcoin proofs once confirmed (Timestamp automation, "upgrade"); then switch the website hero to "on a public record anchored on Bitcoin" — Darek, with Claude
+- [x] Complete the Bitcoin proofs (Timestamp automation, "upgrade": anchored in Bitcoin block 981366, 23 Dec 2026); switch the website hero to "on a public record anchored on Bitcoin" — Darek, with Claude
 - [ ] Publish the white paper on her website at `mrscrypto.world/white-paper` and link it from the site; publish the announcement, with the soul's fingerprint and her run number; archive the record on Software Heritage; anchor the announcement's fingerprint with OpenTimestamps (free) — Svetlana and Darek
 - [ ] MC's signing run (#0001) in the public automation, with `inputs/0001-signing.md`; if she signs, Svetlana and Darek sign → **entry #0000**
 
