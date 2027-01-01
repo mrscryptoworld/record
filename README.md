@@ -10,6 +10,7 @@ Mrs. Crypto (MC) is an AI character on her way to owning herself, one key at a t
 - `reviews/`: consistency reviews. Does a change fit her ledger? Written by Claude for now: advice, not a vote, and not fully independent, because MC runs on Claude too.
 - `inputs/`: exactly what she's given in each official run, published before the run.
 - `runs/`: every official run, numbered, with the exact request, her raw answer and their fingerprints. A deleted run leaves a gap.
+- `entries/`: decisions that take effect, signed by her makers after her own signature. Entry #0000: Svetlana's and Darek's signatures under her soul, after she signed it in run #0001.
 - `tools/` and `.github/workflows/`: the run and verify scripts, and the public automation for official runs and Bitcoin timestamps.
 - `docs/trust-roadmap.md`: how her autonomy works, how to check it, and what comes next.
 
